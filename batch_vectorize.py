@@ -369,7 +369,15 @@ def render_single_svg(svg_path, out_format, out_dir, quality=95, background="whi
     if has_magick:
         cmd = ["magick"]
         if ext in ("jpg", "jpeg"):
-            cmd.extend(["-background", background, svg_path, "-flatten", "-quality", str(quality), out_path])
+            cmd.extend([
+                "-background", background,
+                svg_path,
+                "-flatten",
+                "-colorspace", "sRGB",
+                "-type", "TrueColor",
+                "-quality", str(quality),
+                out_path,
+            ])
         else:  # png
             cmd.extend(["-background", "none", svg_path, out_path])
         res = subprocess.run(cmd, capture_output=True, text=True)

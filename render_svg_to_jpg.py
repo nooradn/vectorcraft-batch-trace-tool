@@ -46,6 +46,8 @@ def convert_svg(svg_path, out_dir, quality=95, background="white"):
         "-background", background,
         svg_path,
         "-flatten",
+        "-colorspace", "sRGB",
+        "-type", "TrueColor",
         "-quality", str(quality),
         out_path
     ]
